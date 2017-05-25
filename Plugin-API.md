@@ -191,7 +191,7 @@ quasar_data_source_t sources[2] =
 
 From the client:
 
-```!javascript
+```javascript
 
 function poll() {
     var reg = {};

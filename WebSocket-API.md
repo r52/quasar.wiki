@@ -19,9 +19,9 @@ websocket = new WebSocket(qWsServerUrl);
 ```json
 
 {
-    widget: qWidgetName,
-    type: "launcher",
-    app: "<appcmd>"
+    "widget": qWidgetName,
+    "type": "launcher",
+    "app": "<appcmd>"
 }
 ```
 
@@ -54,10 +54,10 @@ Where `app` is a registered command in Quasar settings.
 ```json
 
 {
-    widget: qWidgetName,
-    type: "<type>",
-    plugin: "<pluginCode>",
-    source: "<dataSrc>"
+    "widget": qWidgetName,
+    "type": "<type>",
+    "plugin": "<pluginCode>",
+    "source": "<dataSrc>"
 }
 
 ```
@@ -97,10 +97,10 @@ function subscribe() {
 ```json
 
 {
-    type: "data",
-    plugin: "<pluginCode>",
-    source: "<dataSrc>",
-    data: "<data from plugin source>"
+    "type": "data",
+    "plugin": "<pluginCode>",
+    "source": "<dataSrc>",
+    "data": "<data from plugin source>"
 }
 
 ```

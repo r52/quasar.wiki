@@ -8,40 +8,40 @@ The following Javascript globals variables are provided to widget pages:
 
 ### Sample Usage
 
-```
-#!javascript
-
+```javascript
 websocket = new WebSocket(qWsServerUrl);
-
 ```
+
 # App Launcher
 
 ### Message Format
 
-    #!json
+```json
 
-    {
-        widget: qWidgetName,
-        type: "launcher",
-        app: "<appcmd>"
-    }
+{
+    widget: qWidgetName,
+    type: "launcher",
+    app: "<appcmd>"
+}
+```
 
 ### Sample Code
 
 Assuming `websocket` is connected:
 
-    #!javascript
+```javascript
 
-    var msg = {};
-    msg["widget"] = qWidgetName;
-    msg["type"] = "launcher";
+var msg = {};
+msg["widget"] = qWidgetName;
+msg["type"] = "launcher";
 
-    function launch(app)
-    {
-        msg["app"] = app;
+function launch(app)
+{
+    msg["app"] = app;
 
-        websocket.send(JSON.stringify(msg));
-    }
+    websocket.send(JSON.stringify(msg));
+}
+```
 
 Where `app` is a registered command in Quasar settings.
 
@@ -51,8 +51,7 @@ Where `app` is a registered command in Quasar settings.
 
 ### Message Format
 
-```
-#!json
+```json
 
 {
     widget: qWidgetName,
@@ -75,8 +74,7 @@ Where `app` is a registered command in Quasar settings.
 
 ### Sample Usage
 
-```
-#!javascript
+```javascript
 
 function subscribe() {
     var reg = {};
@@ -96,8 +94,7 @@ function subscribe() {
 
 ### Data Payload
 
-```
-#!json
+```json
 
 {
     type: "data",
@@ -121,8 +118,7 @@ function subscribe() {
 ### Sample Usage
 From the sample widget `simple_perf`
 
-```
-#!javascript
+```javascript
 
 function parseMsg(msg) {
     var data = JSON.parse(msg);

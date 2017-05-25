@@ -26,8 +26,7 @@ Static data fields should be filled in with the plugin's basic information.
 
 From the sample plugin `win_simple_perf`
 
-```
-#!c++
+```c++
 
 quasar_data_source_t sources[2] =
     {
@@ -62,8 +61,7 @@ This function should return a pointer to a populated `quasar_plugin_info_t` stru
 
 Following previous examples:
 
-```
-#!c++
+```c++
 
 quasar_plugin_info_t* quasar_plugin_load(void)
 {
@@ -79,8 +77,7 @@ This function should also allocate or initialize any other resources needed.
 
 From the sample plugin `win_simple_perf`:
 
-```
-#!c++
+```c++
 
 bool simple_perf_init(quasar_plugin_handle handle)
 {
@@ -108,8 +105,7 @@ This function should clean up any resources allocated in `init`, including any t
 This function is responsible for retrieving the data requested by `srcUid` and populating it into the `quasar_data_handle` handle using functions from `plugin_support.h`.
 
 
-```
-#!c++
+```c++
 
 bool getCPUData(quasar_data_handle hData)
 {
@@ -139,8 +135,7 @@ Several different data types are currently supported, including string, binary, 
 
 JSON example:
 
-```
-#!c++
+```c++
 
 bool getRAMData(quasar_data_handle hData)
 {
@@ -185,8 +180,7 @@ This data model transfers the responsibility of polling for data to the client (
 
 Example:
 
-```
-#!c++
+```c++
 
 quasar_data_source_t sources[2] =
     {
@@ -197,8 +191,7 @@ quasar_data_source_t sources[2] =
 
 From the client:
 
-```
-#!javascript
+```!javascript
 
 function poll() {
     var reg = {};
@@ -223,8 +216,7 @@ To use this model, functions in `plugin-api/plugin_support.h` required.
 
 Example:
 
-```
-#!c++
+```c++
 
 quasar_data_source_t sources[2] =
     {
@@ -282,8 +274,7 @@ However, a plugin can provide further custom settings by utilizing the plugin_su
 
 Sample code:
 
-```
-#!c++
+```c++
 
 quasar_settings_t* create_custom_settings()
 {

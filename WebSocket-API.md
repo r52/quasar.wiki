@@ -1,4 +1,4 @@
-# Globals #
+# Globals
 
 The following Javascript globals variables are provided to widget pages:
 
@@ -6,7 +6,7 @@ The following Javascript globals variables are provided to widget pages:
 
 `qWsServerUrl` - Contains the URL to connect to the local WebSocket server
 
-### Sample Usage ###
+### Sample Usage
 
 ```
 #!javascript
@@ -14,13 +14,42 @@ The following Javascript globals variables are provided to widget pages:
 websocket = new WebSocket(qWsServerUrl);
 
 ```
+# App Launcher
 
+### Message Format
 
-# JSON API #
+    #!json
 
-## Client to Server ##
+    {
+        widget: qWidgetName,
+        type: "launcher",
+        app: "<appcmd>"
+    }
 
-### Message Format ###
+### Sample Code
+
+Assuming `websocket` is connected:
+
+    #!javascript
+
+    var msg = {};
+    msg["widget"] = qWidgetName;
+    msg["type"] = "launcher";
+
+    function launch(app)
+    {
+        msg["app"] = app;
+
+        websocket.send(JSON.stringify(msg));
+    }
+
+Where `app` is a registered command in Quasar settings.
+
+# Data Messaging
+
+## Client to Server
+
+### Message Format
 
 ```
 #!json
@@ -34,7 +63,7 @@ websocket = new WebSocket(qWsServerUrl);
 
 ```
 
-### Field Descriptions ###
+### Field Descriptions
 
 `widget` - This widget's defined name. Use the global parameter `qWidgetName`
 
@@ -44,7 +73,7 @@ websocket = new WebSocket(qWsServerUrl);
 
 `source` - (For `subscribe` type) Comma delimited list of data source codenames to subscribe to. (For `poll` type) A single data source codename to poll data from.
 
-### Sample Usage ###
+### Sample Usage
 
 ```
 #!javascript
@@ -63,9 +92,9 @@ function subscribe() {
 ```
 
 
-## Server to Client ##
+## Server to Client
 
-### Data Payload ###
+### Data Payload
 
 ```
 #!json
@@ -79,7 +108,7 @@ function subscribe() {
 
 ```
 
-### Field Descriptions ###
+### Field Descriptions
 
 `type` - Currently supported values: `data`
 
@@ -89,7 +118,7 @@ function subscribe() {
 
 `data` - The payload. The client is responsible for parsing this. Must be a valid JSON supported type
 
-### Sample Usage ###
+### Sample Usage
 From the sample widget `simple_perf`
 
 ```

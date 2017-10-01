@@ -172,40 +172,6 @@ Multiple clients (widgets) may subscribe to a single data source, which is polle
 
 Examples in the above sections are based on this model.
 
-## Client Polling ##
-
-Enabled by initializing `quasar_data_source_t::refreshMsec` to `0`.
-
-This data model transfers the responsibility of polling for data to the client (widget). The data source will no longer accept subscribers.
-
-Example:
-
-```c++
-
-quasar_data_source_t sources[2] =
-    {
-      { "some_polled_source", 0, 0 },
-      { "some_timer_source", 5000, 0 }
-    };
-```
-
-From the client:
-
-```javascript
-
-function poll() {
-    var reg = {};
-
-    reg["widget"] = qWidgetName;
-    reg["type"] = "poll";
-    reg["plugin"] = "some_plugin";
-    reg["source"] = "some_polled_source";
-
-    websocket.send(JSON.stringify(reg));
-}
-
-```
-
 ## Signal-based subscription ##
 
 Enabled by initializing `quasar_data_source_t::refreshMsec` to `-1`.
@@ -265,6 +231,42 @@ bool shutdown_func(quasar_plugin_handle handle)
     return true;
 }
 ```
+
+## Client Polling ##
+
+Enabled by initializing `quasar_data_source_t::refreshMsec` to `0`.
+
+This data model transfers the responsibility of polling for data to the client (widget). The data source will no longer accept subscribers.
+
+Example:
+
+```c++
+
+quasar_data_source_t sources[2] =
+    {
+      { "some_polled_source", 0, 0 },
+      { "some_timer_source", 5000, 0 }
+    };
+```
+
+From the client:
+
+```javascript
+
+function poll() {
+    var reg = {};
+
+    reg["widget"] = qWidgetName;
+    reg["type"] = "poll";
+    reg["plugin"] = "some_plugin";
+    reg["source"] = "some_polled_source";
+
+    websocket.send(JSON.stringify(reg));
+}
+
+```
+
+This model also allows the plugin to signal data ready using `quasar_signal_data_ready()` for asynchronous poll/response timing.
 
 # Custom Settings #
 

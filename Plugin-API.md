@@ -162,7 +162,7 @@ By default, data sources in Quasar operate on a timer-based subscription model.
 
 This can be changed by initializing `quasar_data_source_t::refreshMsec` to different values. A positive value means the default timer-based subscription. A value of `0` means client (widget) handled data polling. A value of `-1` means the plugin will signal when data becomes available (ex. from a thread).
 
-See [WebSocket API](WebSocket API) for details on client messages.
+See [WebSocket API](WebSocket-API) for details on client messages.
 
 ## Timer-based Subscription ##
 

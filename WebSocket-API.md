@@ -113,7 +113,7 @@ function subscribe() {
 
 `source` - Data source codename
 
-`data` - The payload. The client is responsible for parsing this. Must be a valid JSON supported type
+`data` - The payload. The client is responsible for parsing this. Must be a valid JSON supported type. If the `type` is `settings`, then this field contains a JSON object which contains name-value pairs of the plugin's configuration.
 
 ### Sample Usage
 From the sample widget `simple_perf`

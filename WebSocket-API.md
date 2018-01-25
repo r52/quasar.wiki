@@ -107,7 +107,7 @@ function subscribe() {
 
 ### Field Descriptions
 
-`type` - Currently supported values: `data`
+`type` - Currently supported values: `data`, `settings`
 
 `plugin` - Plugin codename
 

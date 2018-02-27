@@ -1,5 +1,1 @@
-[WebSocket API](WebSocket-API)
-
-[Plugin API](Plugin-API)
-
-[Widget Definition](Widget-Definition)
+Check out the documentation at https://quasardoc.readthedocs.io.
